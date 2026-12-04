@@ -5,6 +5,8 @@ import { HomePage } from './pages/HomePage';
 import { LcMsCalibrationTool } from './tools/lc-ms-calibration/LcMsCalibrationTool';
 import { UnitsTool } from './tools/units/UnitsTool';
 import { BatchMergerTool } from './tools/merge/BatchMergerTool';
+import { TeqCalculatorTool } from './tools/teq/TeqCalculatorTool';
+import { QcChartTool } from './tools/qc/QcChartTool';
 import { TOOLS_REGISTRY, ToolMetadata } from './config/toolsRegistry';
 
 export const App: React.FC = () => {
@@ -60,6 +62,10 @@ export const App: React.FC = () => {
           <BatchMergerTool />
         ) : currentToolId === 'lc-ms-calibration' ? (
           <LcMsCalibrationTool />
+        ) : currentToolId === 'teq' ? (
+          <TeqCalculatorTool />
+        ) : currentToolId === 'qc' ? (
+          <QcChartTool />
         ) : (
           <div className="text-center py-20 space-y-4">
             <h2 className="text-xl font-bold text-slate-700">此工具即將在後續週次推出！</h2>

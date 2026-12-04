@@ -1,5 +1,5 @@
 import React from 'react';
-import { LineChart, Calculator, Layers, Beaker } from 'lucide-react';
+import { LineChart, Calculator, Layers, Beaker, FlaskConical, Activity } from 'lucide-react';
 
 export type ToolCategory = 'all' | 'instrument' | 'prep' | 'qa-qc';
 
@@ -55,6 +55,26 @@ export const TOOLS_REGISTRY: ToolMetadata[] = [
     status: 'ready',
     weekNumber: 3,
     tags: ['QA/QC', '批次彙整', '農藥殘留', '容許量比對', '矩陣總覽'],
+  },
+  {
+    id: 'teq',
+    name: '戴奧辛 TEQ 計算機',
+    category: 'qa-qc',
+    description: '內建 WHO 2005 TEF 17 種同類物權重表，支援 ND 模式切換（0.5×DL / 0 / 1×DL）、13C 回收率品管警示與圖表報表匯出。',
+    icon: FlaskConical,
+    status: 'ready',
+    weekNumber: 4,
+    tags: ['戴奧辛', 'TEQ', 'WHO 2005 TEF', '13C 回收率', '環境分析'],
+  },
+  {
+    id: 'qc',
+    name: 'QC 管制圖',
+    category: 'qa-qc',
+    description: '繪製 Shewhart 品管管制圖，支援 ±2SD/±3SD 自動計算與手動上下限切換，自動偵測超限與連續 7 點同側、6 點升降趨勢。',
+    icon: Activity,
+    status: 'ready',
+    weekNumber: 5,
+    tags: ['QC管制圖', 'Shewhart', 'LCS回收率', '標準差', '趨勢判讀'],
   },
   {
     id: 'solution-dilution',
