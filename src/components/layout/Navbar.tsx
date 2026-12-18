@@ -1,13 +1,23 @@
 import React from 'react';
-import { FlaskConical, ShieldCheck, ChevronRight, Home } from 'lucide-react';
+import { FlaskConical, ShieldCheck, ChevronRight, Home, LogOut, Users } from 'lucide-react';
 import { ToolMetadata } from '../../config/toolsRegistry';
+import { AuthUser } from '../../types/auth';
 
 interface NavbarProps {
   currentTool: ToolMetadata | null;
+  user: AuthUser;
   onNavigateHome: () => void;
+  onOpenAdmin: () => void;
+  onLogout: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentTool, onNavigateHome }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  currentTool,
+  user,
+  onNavigateHome,
+  onOpenAdmin,
+  onLogout,
+}) => {
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -49,13 +59,41 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTool, onNavigateHome }) =
           )}
         </div>
 
-        {/* Right Status Badge */}
-        <div className="flex items-center space-x-3">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+        {/* Right Status & User Actions */}
+        <div className="flex items-center space-x-2.5">
+          <div className="hidden lg:inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span className="hidden md:inline">100% 本機端純運算・數據不上傳伺服器</span>
-            <span className="md:hidden">本機純運算</span>
+            <span>100% 本機端純運算</span>
           </div>
+
+          <span className="hidden sm:inline-block text-xs font-medium text-slate-600 px-2">
+            {user.name}
+            {user.role === 'admin' && (
+              <span className="ml-1.5 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-semibold">
+                管理員
+              </span>
+            )}
+          </span>
+
+          {user.role === 'admin' && (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition"
+            >
+              <Users className="w-3.5 h-3.5" />
+              帳號管理
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onLogout}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            登出
+          </button>
         </div>
       </div>
     </header>
